@@ -1,13 +1,13 @@
-package otherConceptsQuestion;
+package java_coding.otherConceptsQuestion;
 
 public class FibonacciSeries {
 
-    public static void main(String[] args)
+    static void main(String[] args)
     {
 
         int num = 10;
         int n1 = 0;
-        int r = 0;
+        int r;
         int n2 = 1;
 
 

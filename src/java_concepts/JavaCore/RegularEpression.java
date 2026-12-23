@@ -1,4 +1,4 @@
-package JavaCore;
+package java_concepts.JavaCore;
 
 public class RegularEpression {
 

@@ -1,4 +1,4 @@
-package JavaCollections;
+package java_concepts.JavaCollections;
 
 import java.util.ArrayList;
 import java.util.Iterator;

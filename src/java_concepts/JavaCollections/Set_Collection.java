@@ -1,4 +1,4 @@
-package JavaCollections;
+package java_concepts.JavaCollections;
 
 import java.util.HashSet;
 import java.util.Iterator;

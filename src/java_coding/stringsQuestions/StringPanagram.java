@@ -1,4 +1,4 @@
-package stringsQuestions;
+package java_coding.stringsQuestions;
 
 public class StringPanagram {
 

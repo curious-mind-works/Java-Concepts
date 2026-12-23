@@ -1,4 +1,4 @@
-package stringsQuestions;
+package java_coding.stringsQuestions;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -1,4 +1,4 @@
-package otherConceptsQuestion;
+package java_coding.otherConceptsQuestion;
 
 public class GenerateRandomNumber {
 
