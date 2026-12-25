@@ -9,7 +9,8 @@ public class MaxValue {
         Integer result = list.stream()
                 .max(Integer::compare)
                 .orElse(null);
-        System.out.println(result);
+
+                 System.out.println(result);
 
     }
 }

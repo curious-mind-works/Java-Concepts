@@ -264,3 +264,98 @@ for (String value : map.values()) {
     System.out.println(value);
 }
 
+Stream API
+-----------------------------------------------------------------------------------------------------------------------
+JAVA STREAM API & LAMBDA NOTES (FOR PROBLEM SOLVING)
+====================================================
+
+1. CORE FUNCTIONAL INTERFACES (Used with Lambdas)
+-------------------------------------------------
+- Predicate<T>        | T -> boolean  | Testing/Filtering. Checks a condition (e.g., x -> x > 10).
+- Function<T, R>      | T -> R        | Transforming. Converts one type/value to another (e.g., s -> s.length()).
+- Consumer<T>         | T -> void     | Side-effects. Takes input, returns nothing (e.g., System.out::println).
+- Supplier<T>         | () -> T       | Generating. Produces a value with no input (e.g., () -> Math.random()).
+- BiFunction<T,U,R>   | (T,U) -> R    | Combining 2 inputs into 1 result (used in reduce or Map.merge).
+- UnaryOperator<T>    | T -> T        | Same as Function, when input & output types match.
+- BinaryOperator<T>   | (T,T) -> T    | Same as BiFunction, when both inputs & output match.
+- Comparator<T>       | (T,T) -> int  | Sorting. Defines order between two elements.
+
+2. STREAM CREATION (Starting the Pipeline)
+------------------------------------------
+- collection.stream()       : Creates a sequential stream from a List, Set, etc.
+- Arrays.stream(arr)        : Creates a stream from an array (int[], String[], etc.).
+- Stream.of(a, b, c)        : Creates a stream directly from given values.
+- IntStream.range(s, e)     : Generates numbers from s to e-1 (rangeClosed includes e).
+- Stream.iterate(seed, f)   : Creates an infinite stream (always pair with .limit(n)).
+- Stream.generate(supplier) : Creates an infinite stream from a Supplier (pair with .limit(n)).
+
+3. INTERMEDIATE OPERATIONS (Lazy - Return a Stream)
+---------------------------------------------------
+* Do not execute until a terminal operation is called.
+- filter(Predicate)       : Keeps only elements matching a condition.
+- map(Function)           : Transforms each element 1-to-1 (e.g., String -> Integer).
+- flatMap(Function)       : Flattens nested structures 1-to-many (e.g., List<List<T>> -> Stream<T>).
+- distinct()              : Removes duplicates (uses equals() and hashCode()).
+- sorted()                : Sorts naturally.
+- sorted(Comparator)      : Sorts by a custom rule.
+- limit(long n)           : Truncates stream to at most n elements (Top-K problems).
+- skip(long n)            : Discards first n elements (pagination, skipping headers).
+- peek(Consumer)          : Inspects elements mid-pipeline without changing them (debugging).
+- mapToInt/Double/Long()  : Converts to primitive streams for .sum(), .average(), .summaryStatistics().
+
+4. TERMINAL OPERATIONS (Eager - Produce a Result)
+-------------------------------------------------
+* Trigger the pipeline and consume the stream (only ONE per stream).
+- collect(Collector)        : Packages elements into List, Set, Map, String, or grouped result.
+- toList() [Java 16+]       : Shortcut to collect directly into an unmodifiable List.
+- forEach(Consumer)         : Performs an action on each element (e.g., printing).
+- reduce(id, BinaryOp)      : Combines all elements into 1 value (sum, product, max, concat).
+- count()                   : Returns total number of elements (long).
+- min(Comp) / max(Comp)     : Finds smallest or largest element (returns Optional<T>).
+- findFirst() / findAny()   : Returns first or any element (Optional<T>, short-circuiting).
+- anyMatch(Predicate)       : true if AT LEAST ONE element matches (short-circuiting).
+- allMatch(Predicate)       : true if EVERY element matches (short-circuiting).
+- noneMatch(Predicate)      : true if NO element matches (short-circuiting).
+- toArray()                 : Converts stream back into an array.
+
+5. ESSENTIAL COLLECTORS (Used inside .collect(...))
+---------------------------------------------------
+- Collectors.toList() / toSet()      : Collects into a mutable List or Set.
+- Collectors.toMap(keyFn, valFn)     : Builds a Map (add 3rd merge arg (v1, v2) -> v1 for duplicates).
+- Collectors.joining(", ")           : Joins strings with a delimiter (optional prefix/suffix).
+- Collectors.groupingBy(classifier)  : Groups into Map<Key, List<T>> (like SQL GROUP BY).
+  (Pair with counting(), summingInt(), or mapping() as downstream collectors.)
+- Collectors.partitioningBy(Pred)    : Splits into Map<Boolean, List<T>> (true vs false).
+- Collectors.counting()              : Counts elements (usually inside groupingBy).
+
+6. QUICK OPTIONAL<T> METHODS
+----------------------------
+- orElse(defaultVal)    : Returns value if present, else the default.
+- orElseGet(Supplier)   : Lazily computes the default only if empty.
+- orElseThrow()         : Throws an exception if empty.
+- ifPresent(Consumer)   : Runs code only if a value exists.
+
+Method Reference
+------------------------------------------------------------------------------------------------------------------
+# Java Method References (`::`)
+
+A **method reference** is a shorthand for a lambda expression that simply calls an existing method without adding extra logic.
+
+## 1. The 4 Types
+| Type | Syntax | Lambda Equivalent | Method Reference |
+| :--- | :--- | :--- | :--- |
+| Static method | `ClassName::staticMethod` | `x -> Integer.parseInt(x)` | `Integer::parseInt` |
+| Instance method (arbitrary object) | `ClassName::instanceMethod` | `(a, b) -> a.compareTo(b)` | `Integer::compareTo` |
+| Instance method (specific object) | `object::instanceMethod` | `x -> System.out.println(x)` | `System.out::println` |
+| Constructor | `ClassName::new` | `() -> new ArrayList<>()` | `ArrayList::new` |
+
+## 2. Stream Examples
+- **Comparator / `max()`:** `.max(Integer::compareTo)` instead of `.max((a, b) -> a.compareTo(b))`
+- **Mapping:** `.map(String::trim)` instead of `.map(s -> s.trim())`
+- **Printing:** `.forEach(System.out::println)` instead of `.forEach(x -> System.out.println(x))`
+- **Collecting:** `.collect(Collectors.toCollection(ArrayList::new))`
+
+## 3. Rules of Thumb
+- Use `::` when arguments pass straight through to one method.
+- Stick to a lambda when you need extra logic (`x -> x * 2 + 1`), null checks, or multiple calls.
+- Overloaded methods can sometimes cause ambiguity and require a lambda or explicit target type.
